@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Savings Goal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f5f5f2;
+      --bg-tertiary: #ececea;
+      --bg-info: #e6f1fb;
+      --bg-success: #eaf3de;
+      --bg-danger: #fcebeb;
+      --text-primary: #1a1a18;
+      --text-secondary: #6b6b68;
+      --text-info: #185fa5;
+      --text-success: #3b6d11;
+      --text-danger: #a32d2d;
+      --border: rgba(0,0,0,0.12);
+      --border-md: rgba(0,0,0,0.2);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --green: #1D9E75;
+      --green-dark: #0f6e56;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-primary: #1e1e1c;
+        --bg-secondary: #2a2a28;
+        --bg-tertiary: #141412;
+        --bg-info: #042c53;
+        --bg-success: #173404;
+        --bg-danger: #501313;
+        --text-primary: #f0efea;
+        --text-secondary: #9a9994;
+        --text-info: #85b7eb;
+        --text-success: #c0dd97;
+        --text-danger: #f09595;
+        --border: rgba(255,255,255,0.1);
+        --border-md: rgba(255,255,255,0.2);
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 1rem;
+    }
+
+    .app {
+      max-width: 620px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      border: 0.5px solid var(--border);
+      padding: 1.25rem;
+    }
+
+    .card-muted {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      border: 0.5px solid var(--border);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Greeting */
+    .greeting-time {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .greeting-name {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .quote {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 10px;
+      font-style: italic;
+      border-left: 2px solid var(--border-md);
+      padding-left: 10px;
+      line-height: 1.6;
+    }
+
+    /* Goal header */
+    .goal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .goal-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .goal-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--bg-info);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .goal-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .goal-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Progress */
+    .progress-track {
+      background: var(--bg-secondary);
+      border-radius: 99px;
+      height: 10px;
+      margin: 1rem 0 0.5rem;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--green);
+      transition: width 0.6s ease;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .pct-badge {
+      display: inline-block;
+      background: var(--bg-success);
+      color: var(--text-success);
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 10px;
+    }
+
+    /* Stats grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 1rem 0;
+    }
+
+    .stat {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    /* Recommend box */
+    .recommend-box {
+      background: var(--bg-info);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--text-info);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      line-height: 1.6;
+    }
+
+    .recommend-box i { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+    /* Form */
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .form-row label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"] {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--border-md);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.15);
+    }
+
+    .btn-green {
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: var(--green);
+      color: #fff;
+      border: none;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 18px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn-green:hover { opacity: 0.88; }
+    .btn-green:active { transform: scale(0.98); }
+
+    .btn-full { width: 100%; justify-content: center; }
+
+    .btn-ghost {
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--text-secondary);
+      border: 0.5px solid var(--border-md);
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 14px;
+      transition: background 0.15s;
+    }
+
+    .btn-ghost:hover { background: var(--bg-secondary); }
+
+    .btn-icon {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 18px;
+      padding: 4px 6px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-icon:hover {
+      background: var(--bg-danger);
+      color: var(--text-danger);
+    }
+
+    /* Log row */
+    .log-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .log-row input { flex: 1; }
+
+    /* History */
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .history-item:last-child { border-bottom: none; }
+
+    .hist-amount {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--green);
+    }
+
+    .hist-date {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .empty-hist {
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .empty-hist i { font-size: 28px; display: block; margin-bottom: 8px; }
+
+    /* Congrats */
+    .congrats-box {
+      background: var(--bg-success);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      text-align: center;
+      color: var(--text-success);
+      font-size: 15px;
+      font-weight: 500;
+      display: none;
+    }
+
+    .congrats-box i { font-size: 24px; display: block; margin-bottom: 6px; }
+
+    /* Views */
+    #goalView { display: none; }
+    #noGoalView { display: block; }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Greeting -->
+  <div class="card-muted">
+    <div class="greeting-time" id="greetingTime"></div>
+    <div class="greeting-name" id="greetingText">Hello, Saver!</div>
+    <div class="quote" id="motivationQuote"></div>
+  </div>
+
+  <!-- Setup view -->
+  <div id="noGoalView">
+    <div class="card">
+      <div class="section-label"><i class="ti ti-target"></i> Set your savings goal</div>
+
+      <div class="form-row">
+        <label>Your name</label>
+        <input type="text" id="userName" placeholder="e.g. Alex" maxlength="30" />
+      </div>
+      <div class="form-row">
+        <label>What are you saving for?</label>
+        <input type="text" id="goalName" placeholder="e.g. Buy a car, Travel to Paris…" maxlength="60" />
+      </div>
+      <div class="form-row">
+        <label>Target amount (KES)</label>
+        <input type="number" id="goalAmount" placeholder="e.g. 500000" min="1" />
+      </div>
+      <div class="form-row">
+        <label>Target date</label>
+        <input type="date" id="goalDate" />
+      </div>
+      <div class="form-row">
+        <label>Already saved (KES) — leave 0 if starting fresh</label>
+        <input type="number" id="startSaved" value="0" min="0" />
+      </div>
+
+      <button class="btn-green btn-full" onclick="createGoal()">
+        <i class="ti ti-check"></i> Create goal
+      </button>
+    </div>
+  </div>
+
+  <!-- Goal view -->
+  <div id="goalView">
+
+    <div class="congrats-box" id="congratsBox">
+      <i class="ti ti-trophy"></i>
+      You've reached your savings goal! Incredible work!
+    </div>
+
+    <!-- Progress card -->
+    <div class="card">
+      <div class="goal-header">
+        <div class="goal-header-left">
+          <div class="goal-icon" id="goalEmoji"></div>
+          <div>
+            <div class="goal-title" id="goalTitle"></div>
+            <div class="goal-sub" id="goalSubtitle"></div>
+          </div>
+        </div>
+        <button class="btn-icon" onclick="resetGoal()" title="Reset goal">
+          <i class="ti ti-settings"></i>
+        </button>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar" style="width:0%"></div>
+      </div>
+      <div class="progress-labels">
+        <span id="savedLabel">KES 0</span>
+        <span class="pct-badge" id="pctBadge">0%</span>
+        <span id="totalLabel">KES 0</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-val" id="statRemaining">—</div>
+          <div class="stat-lbl">Remaining</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="statDaysLeft">—</div>
+          <div class="stat-lbl">Days left</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="statDaily">—</div>
+          <div class="stat-lbl">Needed/day</div>
+        </div>
+      </div>
+
+      <div class="recommend-box">
+        <i class="ti ti-bulb"></i>
+        <span id="recommendText"></span>
+      </div>
+    </div>
+
+    <!-- Log savings -->
+    <div class="card">
+      <div class="section-label"><i class="ti ti-plus"></i> Log today's savings</div>
+      <div class="log-row">
+        <input type="number" id="logAmount" placeholder="Amount (KES)" min="1" />
+        <input type="date" id="logDate" />
+        <button class="btn-green" onclick="logSaving()">
+          <i class="ti ti-device-floppy"></i> Save
+        </button>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div class="card">
+      <div class="section-label"><i class="ti ti-history"></i> Savings history</div>
+      <div id="historyList"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const QUOTES = [
+    "Every shilling you save today is a step closer to your dream.",
+    "Small consistent savings create extraordinary results over time.",
+    "The sacrifice is temporary. The reward lasts forever.",
+    "You are one deposit away from being closer to your goal.",
+    "Financial freedom begins with a single decision to save.",
+    "Discipline today creates freedom tomorrow.",
+    "Your future self is counting on what you do right now.",
+    "Wealth is built in the quiet moments when no one is watching.",
+    "Don't give up — every great achievement started where you are now.",
+    "Progress, not perfection. Keep going!",
+    "The best investment you can make is in your own goals.",
+    "Saving is not a sacrifice; it's a promise to yourself.",
+    "A little saved every day becomes a fortune over time.",
+    "Start where you are. Use what you have. Do what you can.",
+  ];
+
+  const GOAL_EMOJIS = {
+    car: "🚗", truck: "🚗", vehicle: "🚗",
+    house: "🏠", home: "🏠", land: "🏡", apartment: "🏠",
+    travel: "✈️", trip: "✈️", holiday: "✈️", vacation: "✈️", safari: "🌍",
+    education: "🎓", school: "🎓", college: "🎓", university: "🎓",
+    laptop: "💻", computer: "💻", phone: "📱",
+    wedding: "💍", marriage: "💍",
+    business: "💼", shop: "🏪",
+    emergency: "🛡️", fund: "🏦",
+    baby: "👶", child: "👶",
+    default: "🎯"
+  };
+
+  function getGoalEmoji(name) {
+    const n = (name || "").toLowerCase();
+    for (const [k, v] of Object.entries(GOAL_EMOJIS)) {
+      if (n.includes(k)) return v;
+    }
+    return GOAL_EMOJIS.default;
+  }
+
+  function getGreeting() {
+    const h = new Date().getHours();
+    if (h < 12) return "Good morning";
+    if (h < 17) return "Good afternoon";
+    if (h < 21) return "Good evening";
+    return "Good night";
+  }
+
+  function formatKES(n) {
+    return "KES " + Math.round(n).toLocaleString("en-KE");
+  }
+
+  function daysLeft(targetDate) {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const t = new Date(targetDate); t.setHours(0, 0, 0, 0);
+    return Math.max(0, Math.round((t - today) / 86400000));
+  }
+
+  // Storage helpers
+  function loadGoal() {
+    try { return JSON.parse(localStorage.getItem("sg_goal") || "null"); } catch { return null; }
+  }
+  function saveGoal(g) { localStorage.setItem("sg_goal", JSON.stringify(g)); }
+  function loadLogs() {
+    try { return JSON.parse(localStorage.getItem("sg_logs") || "[]"); } catch { return []; }
+  }
+  function saveLogs(l) { localStorage.setItem("sg_logs", JSON.stringify(l)); }
+
+  function totalSaved(goal, logs) {
+    return (goal.startSaved || 0) + logs.reduce((s, l) => s + l.amount, 0);
+  }
+
+  function renderGreeting(goal) {
+    const name = goal ? goal.userName : "";
+    document.getElementById("greetingText").textContent =
+      getGreeting() + (name ? ", " + name + "!" : "!");
+    document.getElementById("greetingTime").textContent =
+      new Date().toLocaleDateString("en-KE", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+    document.getElementById("motivationQuote").textContent = "\u201c" + q + "\u201d";
+  }
+
+  function renderGoal() {
+    const goal = loadGoal();
+    const logs = loadLogs();
+
+    if (!goal) {
+      document.getElementById("noGoalView").style.display = "block";
+      document.getElementById("goalView").style.display = "none";
+      renderGreeting(null);
+      return;
+    }
+
+    document.getElementById("noGoalView").style.display = "none";
+    document.getElementById("goalView").style.display = "block";
+    renderGreeting(goal);
+
+    const saved = totalSaved(goal, logs);
+    const target = goal.amount;
+    const pct = Math.min(100, (saved / target) * 100);
+    const remaining = Math.max(0, target - saved);
+    const dl = daysLeft(goal.targetDate);
+    const dailyNeeded = dl > 0 ? remaining / dl : 0;
+
+    document.getElementById("goalEmoji").textContent = getGoalEmoji(goal.name);
+    document.getElementById("goalTitle").textContent = goal.name;
+    document.getElementById("goalSubtitle").textContent =
+      "Target: " + formatKES(target) + " · " +
+      new Date(goal.targetDate).toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" });
+
+    document.getElementById("progressBar").style.width = pct.toFixed(1) + "%";
+    document.getElementById("savedLabel").textContent = formatKES(saved);
+    document.getElementById("totalLabel").textContent = formatKES(target);
+    document.getElementById("pctBadge").textContent = pct.toFixed(1) + "%";
+
+    document.getElementById("statRemaining").textContent = formatKES(remaining);
+    document.getElementById("statDaysLeft").textContent = dl + "d";
+    document.getElementById("statDaily").textContent = dl > 0 ? formatKES(dailyNeeded) : "—";
+
+    const congratsBox = document.getElementById("congratsBox");
+    congratsBox.style.display = pct >= 100 ? "block" : "none";
+
+    const rec = document.getElementById("recommendText");
+    if (pct >= 100) {
+      rec.textContent = "You've achieved your goal! Time to celebrate and maybe set a new one.";
+    } else if (dl <= 0) {
+      rec.textContent = "Your deadline has passed. Consider extending it or making a lump-sum deposit of " + formatKES(remaining) + " to close the gap.";
+    } else {
+      rec.textContent = "To stay on track, save " + formatKES(dailyNeeded) + " every day, or " +
+        formatKES(dailyNeeded * 7) + " weekly. You're " + pct.toFixed(1) + "% there — keep going!";
+    }
+
+    renderHistory(logs);
+  }
+
+  function renderHistory(logs) {
+    const container = document.getElementById("historyList");
+    if (!logs || logs.length === 0) {
+      container.innerHTML = `
+        <div class="empty-hist">
+          <i class="ti ti-inbox"></i>
+          No savings logged yet. Add your first entry above.
+        </div>`;
+      return;
+    }
+    const sorted = [...logs].sort((a, b) => new Date(b.date) - new Date(a.date));
+    container.innerHTML = sorted.map(l => `
+      <div class="history-item">
+        <div>
+          <div class="hist-amount">+ ${formatKES(l.amount)}</div>
+          <div class="hist-date">
+            ${new Date(l.date + "T00:00:00").toLocaleDateString("en-KE", { weekday: "short", day: "numeric", month: "short", year: "numeric" })}
+          </div>
+        </div>
+        <button class="btn-icon" onclick="deleteLog(${l.id})" title="Delete entry">
+          <i class="ti ti-trash"></i>
+        </button>
+      </div>
+    `).join("");
+  }
+
+  function createGoal() {
+    const userName = document.getElementById("userName").value.trim();
+    const name = document.getElementById("goalName").value.trim();
+    const amount = parseFloat(document.getElementById("goalAmount").value);
+    const targetDate = document.getElementById("goalDate").value;
+    const startSaved = parseFloat(document.getElementById("startSaved").value) || 0;
+
+    if (!name) { alert("Please enter what you are saving for."); return; }
+    if (!amount || amount <= 0) { alert("Please enter a valid target amount."); return; }
+    if (!targetDate) { alert("Please select a target date."); return; }
+
+    saveGoal({ name, amount, targetDate, userName, startSaved });
+    saveLogs([]);
+    renderGoal();
+  }
+
+  function logSaving() {
+    const amount = parseFloat(document.getElementById("logAmount").value);
+    const date = document.getElementById("logDate").value;
+    if (!amount || amount <= 0) { alert("Please enter a valid amount."); return; }
+    if (!date) { alert("Please select a date."); return; }
+
+    const logs = loadLogs();
+    logs.push({ id: Date.now(), amount, date });
+    saveLogs(logs);
+    document.getElementById("logAmount").value = "";
+    renderGoal();
+  }
+
+  function deleteLog(id) {
+    if (!confirm("Remove this savings entry?")) return;
+    saveLogs(loadLogs().filter(l => l.id !== id));
+    renderGoal();
+  }
+
+  function resetGoal() {
+    if (!confirm("Reset your goal and all history? This cannot be undone.")) return;
+    localStorage.removeItem("sg_goal");
+    localStorage.removeItem("sg_logs");
+    renderGoal();
+  }
+
+  // Set default dates
+  document.getElementById("logDate").value = new Date().toISOString().split("T")[0];
+  const minDate = new Date(); minDate.setDate(minDate.getDate() + 1);
+  document.getElementById("goalDate").min = minDate.toISOString().split("T")[0];
+
+  renderGoal();
+</script>
+</body>
+</html>
